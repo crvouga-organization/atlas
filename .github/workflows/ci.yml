@@ -273,8 +273,8 @@ jobs:
         uses: docker/login-action@v4.1.0
         with:
           registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          username: crvouga
+          password: ${{ secrets.GHCR_PUBLISH_TOKEN }}
       - name: Publish the tested image
         id: publish
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -347,8 +347,8 @@ jobs:
         uses: docker/login-action@v4.1.0
         with:
           registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          username: crvouga
+          password: ${{ secrets.GHCR_PUBLISH_TOKEN }}
       - name: Publish the tested image
         id: publish
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
