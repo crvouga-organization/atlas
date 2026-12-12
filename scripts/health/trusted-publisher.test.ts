@@ -20,7 +20,7 @@ import type { WebChallenge } from './web-auth.ts';
 const github = (overrides: TrustConfig = {}): TrustConfig => ({
   type: 'github',
   permissions: ['createPackage'],
-  claims: { repository: 'crvouga/atlas', workflow_ref: { file: 'ci.yml' } },
+  claims: { repository: 'crvouga-organization/atlas', workflow_ref: { file: 'ci.yml' } },
   ...overrides
 });
 
@@ -35,7 +35,7 @@ describe('publisherGap', () => {
         {
           type: 'github',
           file: 'ci.yml',
-          repository: 'crvouga/atlas',
+          repository: 'crvouga-organization/atlas',
           permissions: ['createPackage']
         }
       ])
@@ -47,7 +47,7 @@ describe('publisherGap', () => {
       publisherGap(true, [
         {
           type: 'github',
-          claims: { repository: 'crvouga/atlas', workflow_ref: { file: 'ci.yml' } }
+          claims: { repository: 'crvouga-organization/atlas', workflow_ref: { file: 'ci.yml' } }
         }
       ])
     ).toBeNull();
@@ -58,8 +58,8 @@ describe('publisherGap', () => {
       publisherGap(true, [
         github({
           claims: {
-            repository: 'crvouga/atlas',
-            workflow_ref: 'crvouga/atlas/.github/workflows/ci.yml@refs/heads/main'
+            repository: 'crvouga-organization/atlas',
+            workflow_ref: 'crvouga-organization/atlas/.github/workflows/ci.yml@refs/heads/main'
           }
         })
       ])
@@ -72,7 +72,7 @@ describe('publisherGap', () => {
     expect(
       publisherGap(true, [
         github({
-          claims: { repository: 'crvouga/atlas', workflow_ref: { file: 'release.yml' } }
+          claims: { repository: 'crvouga-organization/atlas', workflow_ref: { file: 'release.yml' } }
         })
       ])
     ).toBe('missing');
@@ -88,7 +88,7 @@ describe('publisherGap', () => {
       publisherGap(true, [
         github({
           claims: {
-            repository: 'crvouga/atlas',
+            repository: 'crvouga-organization/atlas',
             workflow_ref: { file: 'ci.yml' },
             environment: 'release'
           }
@@ -127,7 +127,7 @@ describe('trustedPublisherReport', () => {
         '',
         'trusted publisher — 4 to fix',
         '',
-        'No GitHub Actions publisher for crvouga/atlas ci.yml. On the access page add one and allow npm publish. Organization crvouga, repository atlas, workflow filename ci.yml, environment empty.',
+        'No GitHub Actions publisher for crvouga-organization/atlas ci.yml. On the access page add one and allow npm publish. Organization crvouga-organization, repository atlas, workflow filename ci.yml, environment empty.',
         accessUrl('@crvouga/atlas-fullscript'),
         '',
         'GitHub Actions publisher does not allow npm publish (stage only). On the access page, allow npm publish.',
