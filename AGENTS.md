@@ -64,7 +64,7 @@ commands are `bun run dev` (the only development command), `check`, `test`, `bui
 `--setup`, `--server`, `--preview`, `--status`, `--stop`, `--share`, `--unshare`, `--doctor`, `--verify` and `--atlas` for the existing lifecycle and development modes.
 Discover the actual URL with `bun run dev --status`; default ports may be busy.
 Keep `.atlas-workspace/` and dependencies private to each checkout. Setup needs no
-credentials and must stay idempotent; `dev` automatically starts persistent Mockingbird S3 when no
+credentials and must stay idempotent; `dev` automatically starts persistent emulates S3 when no
 `ATLAS_S3_*` configuration is set. Explicit external S3 settings retain their validation and failure behavior; the
 standalone server still requires them. Atlas keeps all reports and user state in S3 only; the development emulator
 owns its database under `.atlas-workspace/s3/`. Preserve the IDE configs when changing lifecycle commands;

@@ -22,7 +22,7 @@ const store = (env: NodeJS.ProcessEnv) => {
     credentials: { accessKeyId: config.accessKeyId, secretAccessKey: config.secretAccessKey }, retries: 0 });
 };
 
-test('Mockingbird speaks signed S3, isolates checkouts and keeps a checkout\'s data across restarts', async () => {
+test('emulates speaks signed S3, isolates checkouts and keeps a checkout\'s data across restarts', async () => {
   const [rootOne, rootTwo] = [await checkout(), await checkout()];
   const one = await startWorkspaceS3(rootOne);
   const two = await startWorkspaceS3(rootTwo);

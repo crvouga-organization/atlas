@@ -18,7 +18,7 @@ type Runtime = {
   settingsUrl?: string;
   storeUrl?: string;
   population?: 'running' | 'complete' | 'failed';
-  storage?: { kind: 'mockingbird'; endpoint: string; bucket: string; dataFile: string };
+  storage?: { kind: 'emulates'; endpoint: string; bucket: string; dataFile: string };
   state: 'starting' | 'running';
   control: string;
   token: string;
@@ -42,7 +42,7 @@ Populate/run/preview accept --port <0-65535> and --share. ATLAS_PORT, then PORT,
 Without an explicit port, try 5180 (server) or 5181 (preview), then a free port.
 Each checkout owns .atlas-workspace/. Setup and preview need no IDE CLI or credentials. "run" starts the Atlas server,
 which keeps all reports and user state in S3 only. With no ATLAS_S3_* configuration, Run starts a persistent local
-Mockingbird S3 service in .atlas-workspace/s3. Set ATLAS_S3_* to use external storage instead; partial or invalid
+emulates S3 service in .atlas-workspace/s3. Set ATLAS_S3_* to use external storage instead; partial or invalid
 configuration still fails. Warm runs reuse installed dependencies when package.json and bun.lock are unchanged.
 `;
 
