@@ -261,6 +261,11 @@ and nowhere else ([required storage](#required-s3-storage)). `atlas dev` runs th
 development is one host too. See [the server](docs/server.md) and
 [running Atlas for a project](docs/deploying.md).
 
+When developing Atlas itself, run `bun run dev` from the repository root. With no `ATLAS_S3_*` settings,
+the [workspace](docs/workspaces.md) starts a local S3 service using `emulates` and reuses the existing
+`.atlas-workspace/s3/storage.sqlite` file across restarts. The standalone `atlas dev` and `atlas serve`
+commands still require configured storage.
+
 Deploy the server using the [Railway setup above](#deploy-to-railway-without-code), or follow the
 [deployment guide](docs/deploying.md#run-it) for other hosts.
 
