@@ -36,12 +36,12 @@ async function fixture() {
   return root;
 }
 
-async function start(root: string, mode = 'run', mockingbird = false) {
+async function start(root: string, mode = 'run', useLocalS3 = false) {
   // The server keeps everything in S3 only: each workspace gets a bucket of its own to run against.
   const bucket = listenFakeS3(fakeS3());
   buckets.push(bucket);
   const env = { ...process.env, ...S3_TEST_ENV, ATLAS_S3_ENDPOINT: bucket.url, ATLAS_CONFIG: undefined, ATLAS_PORT: undefined, PORT: undefined };
-  if (mockingbird) for (const key of Object.keys(env)) if (key.startsWith('ATLAS_S3_')) delete env[key as keyof typeof env];
+  if (useLocalS3) for (const key of Object.keys(env)) if (key.startsWith('ATLAS_S3_')) delete env[key as keyof typeof env];
   const child = Bun.spawn([process.execPath, path.join(import.meta.dir, 'dev.ts'), ...(mode === 'populate' ? [] : [mode === 'preview' ? '--preview' : '--server']), '--port', '0'], {
     cwd: root,
     stdout: 'ignore',
@@ -61,7 +61,7 @@ async function start(root: string, mode = 'run', mockingbird = false) {
   throw new Error('Workspace did not become ready.');
 }
 
-test('credential-free Run owns Mockingbird and shuts its S3 endpoint down with the app', async () => {
+test('credential-free Run owns emulates S3 and shuts its S3 endpoint down with the app', async () => {
   const root = await fixture();
   const { child, runtime } = await start(root, 'run', true);
   expect(runtime.storage?.endpoint).toMatch(/^http:\/\/127\.0\.0\.1:/);

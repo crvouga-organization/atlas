@@ -57,7 +57,7 @@ test('Run starts persistent S3 without external configuration, survives restarts
   const one = await fixture(), two = await fixture();
   const first = await start(one, 'run', true);
   const storage = first.runtime.storage!;
-  expect(storage.kind).toBe('mockingbird');
+  expect(storage.kind).toBe('emulates');
   expect(storage.dataFile).toBe(path.join(one, '.atlas-workspace/s3/storage.sqlite'));
   const make = (endpoint: string) => s3Store({ endpoint, bucket: storage.bucket, region: 'us-east-1', credentials: { accessKeyId: 'fixture', secretAccessKey: 'fixture' }, retries: 0, env: {} });
   const store = make(storage.endpoint);

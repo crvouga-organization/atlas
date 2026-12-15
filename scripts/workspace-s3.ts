@@ -1,16 +1,16 @@
 /** @module Workspace S3 service
- * Local development storage speaks the real S3 protocol. Mockingbird owns its file-backed
+ * Local development storage speaks the real S3 protocol. The emulator owns its file-backed
  * database; Atlas still reads and writes only through its existing S3 store.
  */
 import { Database, type SQLQueryBindings } from 'bun:sqlite';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { createServer } from '@crvouga/mockingbird-service-s3/server';
-import type { S3RuntimeOptions } from '@crvouga/mockingbird-service-s3';
+import { createServer } from 'emulates/s3/server';
+import type { S3RuntimeOptions } from 'emulates/s3';
 
 type Sqlite = NonNullable<S3RuntimeOptions['sqlite']>;
 
-/** Adapt Bun's synchronous SQLite transactions and bind values to Mockingbird's documented port. */
+/** Adapt Bun's synchronous SQLite transactions and bind values to the emulator's SQLite port. */
 function sqlitePort(db: Database): Sqlite {
   return {
     exec: (sql) => { db.exec(sql); },
@@ -41,7 +41,7 @@ export async function startWorkspaceS3(root: string) {
       credentials: { fixture: 'fixture' }, authentication: 'strict', region: 'us-east-1', virtualHosts: []
     });
     return {
-      storage: { kind: 'mockingbird' as const, endpoint: server.url, bucket: 'atlas-workspace', dataFile },
+      storage: { kind: 'emulates' as const, endpoint: server.url, bucket: 'atlas-workspace', dataFile },
       env: {
         ATLAS_S3_ENDPOINT: server.url,
         ATLAS_S3_BUCKET: 'atlas-workspace',

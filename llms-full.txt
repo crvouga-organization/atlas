@@ -5816,7 +5816,7 @@ bun run dev --status
 
 Everything binds to `127.0.0.1`; use IDE port forwarding, `bun run dev --share` or SSH remotely (see [viewing it from another machine](#viewing-it-from-another-machine)). Atlas still reads and writes reports and user
 state through S3 only. With no `ATLAS_S3_*` configuration, dev starts
-[Mockingbird S3](https://github.com/crvouga/mockingbird/tree/main/packages/service/s3) on an ephemeral loopback port,
+[emulates S3](https://github.com/crvouga-organization/emulates/tree/main/packages/service/s3) on an ephemeral loopback port,
 creates its bucket, and persists the emulator's objects and metadata in `.atlas-workspace/s3/storage.sqlite`
 using Bun's file-backed SQLite (WAL, synchronous commits). Its development credentials are `fixture` / `fixture`,
 and it validates signed S3 requests. No Docker daemon or external storage service is needed.
